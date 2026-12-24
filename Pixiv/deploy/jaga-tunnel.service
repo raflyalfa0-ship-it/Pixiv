@@ -1,0 +1,22 @@
+[Unit]
+Description=Penjaga tunnel Randomizer Pixiv
+After=network-online.target pixiv.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pixiv
+WorkingDirectory=/opt/pixiv-app
+# Node diurus oleh service pixiv.service, jadi penjaga tidak menyalakan Node sendiri.
+Environment=JAGA_MANAGE_NODE=0
+Environment=JAGA_STATE_DIR=/var/lib/pixiv-jaga
+Environment=JAGA_SITE_URL=https://randomizer-pixiv-r9ut5u-preview.freebuff.site
+Environment=JAGA_KEY_FILE=/etc/pixiv-jaga.key
+StateDirectory=pixiv-jaga
+StateDirectoryMode=0750
+ExecStart=/opt/pixiv-app/pixiv/scripts/jaga-tunnel.sh
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

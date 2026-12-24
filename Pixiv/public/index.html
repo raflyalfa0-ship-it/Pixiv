@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0d0d12" />
+    <title>Randomizer Pixiv</title>
+    <link rel="stylesheet" href="/styles.css?v=3" />
+  </head>
+  <body>
+    <main class="wrap">
+      <header class="head">
+        <h1>Randomizer Pixiv</h1>
+        <p class="sub">Cari karya Pixiv, lalu tekan <strong>Acak</strong>. Atur genre, author, urutan, rating, dan AI dulu kalau mau.</p>
+      </header>
+
+      <section class="panel" aria-label="Pengaturan">
+        <div class="field">
+          <label for="word">Kata kunci / genre</label>
+          <input
+            id="word"
+            type="text"
+            list="genreHints"
+            placeholder="contoh: 女の子, 風景, original"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <datalist id="genreHints">
+            <option value="女の子"></option>
+            <option value="イラスト"></option>
+            <option value="オリジナル"></option>
+            <option value="風景"></option>
+            <option value="漫画"></option>
+            <option value="アニメ"></option>
+            <option value="制服"></option>
+            <option value="ファンタジー"></option>
+            <option value="猫"></option>
+            <option value="空"></option>
+            <option value="百合"></option>
+            <option value="立ち絵"></option>
+            <option value="眼鏡"></option>
+            <option value="ツインテール"></option>
+            <option value="水着"></option>
+            <option value="背景"></option>
+            <option value="メカ"></option>
+            <option value="オリキャラ"></option>
+            <option value="落書き"></option>
+            <option value="初音ミク"></option>
+          </datalist>
+          <p class="hint">Tag Pixiv kebanyakan bahasa Jepang. Beberapa kata dipisah spasi.</p>
+        </div>
+
+        <div class="field">
+          <label for="author">Author (opsional)</label>
+          <input
+            id="author"
+            type="text"
+            placeholder="Nama author, ID angka, atau link profil (opsional)"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <p class="hint">Opsional. Kalau diisi, acak hanya memilih karya author itu dari hasil kata kunci. Nama author harus ada di hasil pencarian kata kunci.</p>
+        </div>
+
+        <div class="field">
+          <span id="sortLabel" class="label">Urutan</span>
+          <div id="sort" class="choices" role="radiogroup" aria-labelledby="sortLabel" data-choice="sort">
+            <button class="opt" type="button" role="radio" aria-checked="true" data-value="new">Terbaru</button>
+            <button class="opt" type="button" role="radio" aria-checked="false" data-value="old">Terlama</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span id="ratingLabel" class="label">Rating</span>
+          <div id="rating" class="choices" role="radiogroup" aria-labelledby="ratingLabel" data-choice="rating">
+            <button class="opt" type="button" role="radio" aria-checked="true" data-value="all">Semua</button>
+            <button class="opt" type="button" role="radio" aria-checked="false" data-value="safe">Aman</button>
+            <button class="opt" type="button" role="radio" aria-checked="false" data-value="r18">Dewasa 18+</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span id="aiLabel" class="label">Karya AI</span>
+          <div id="ai" class="choices" role="radiogroup" aria-labelledby="aiLabel" data-choice="ai">
+            <button class="opt" type="button" role="radio" aria-checked="true" data-value="all">Semua</button>
+            <button class="opt" type="button" role="radio" aria-checked="false" data-value="no">Non-AI</button>
+            <button class="opt" type="button" role="radio" aria-checked="false" data-value="only">AI saja</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span id="kindLabel" class="label">Jenis karya</span>
+          <div id="kind" class="choices" role="radiogroup" aria-labelledby="kindLabel" data-choice="kind">
+            <button class="opt" type="button" role="radio" aria-checked="true" data-value="all">Gabungan</button>
+            <button class="opt" type="button" role="radio" aria-checked="false" data-value="illust">Ilustrasi 2D</button>
+            <button class="opt" type="button" role="radio" aria-checked="false" data-value="manga">Manga</button>
+            <button class="opt" type="button" role="radio" aria-checked="false" data-value="ugoira">Animasi</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span id="countLabel" class="label">Jumlah gambar</span>
+          <div id="count" class="choices" role="radiogroup" aria-labelledby="countLabel" data-choice="count">
+            <button class="opt" type="button" role="radio" aria-checked="true" data-value="all">Semua</button>
+            <button class="opt" type="button" role="radio" aria-checked="false" data-value="1-5">1–5 gambar</button>
+            <button class="opt" type="button" role="radio" aria-checked="false" data-value="5-10">5–10 gambar</button>
+            <button class="opt" type="button" role="radio" aria-checked="false" data-value="10+">10 gambar atau lebih</button>
+          </div>
+        </div>
+
+        <div class="field" id="durField" hidden>
+          <span id="durLabel" class="label">Durasi animasi</span>
+          <div id="dur" class="choices" role="radiogroup" aria-labelledby="durLabel" data-choice="dur">
+            <button class="opt" type="button" role="radio" aria-checked="true" data-value="all">Semua durasi</button>
+            <button class="opt" type="button" role="radio" aria-checked="false" data-value="1-15">1–15 detik</button>
+            <button class="opt" type="button" role="radio" aria-checked="false" data-value="15-30">15–30 detik</button>
+            <button class="opt" type="button" role="radio" aria-checked="false" data-value="30-60">30–60 detik</button>
+            <button class="opt" type="button" role="radio" aria-checked="false" data-value="60+">60 detik atau lebih</button>
+          </div>
+          <p class="hint">Durasi diambil dari data animasi Pixiv. App memeriksa beberapa karya dulu, jadi bisa sedikit lebih lambat.</p>
+        </div>
+
+        <details class="adv">
+          <summary>Mode dewasa 18+ (perlu login Pixiv)</summary>
+          <p class="hint">
+            Pixiv menyembunyikan karya R-18 dari pengunjung tanpa login. Untuk rating Dewasa, tempel
+            cookie <strong>PHPSESSID</strong> dari browser kamu: buka pixiv.net, DevTools → Application
+            → Cookies → https://www.pixiv.net. Cookie disimpan di browser ini dan diingat server
+            selama server jalan, jadi cukup sekali isi. Tidak dikirim ke mana-mana lagi.
+          </p>
+          <input id="cookieInput" type="password" placeholder="PHPSESSID=..." autocomplete="off" />
+          <div class="row">
+            <button id="saveCookie" class="btn ghost" type="button">Simpan cookie</button>
+            <button id="clearCookie" class="btn ghost" type="button">Hapus cookie</button>
+          </div>
+          <p id="cookieState" class="hint"></p>
+        </details>
+      </section>
+
+      <button id="rollBtn" class="roll" type="button">
+        <span class="roll-icon" aria-hidden="true">🎲</span> Acak
+      </button>
+
+      <section id="card" class="card" aria-live="polite">
+        <div id="placeholder" class="placeholder">
+          <p>Belum ada karya. Tekan tombol Acak di atas.</p>
+        </div>
+
+        <div id="content" class="content hidden">
+          <div class="thumb-wrap">
+            <img id="thumb" alt="Pratinjau karya Pixiv" loading="eager" decoding="async" />
+            <span id="badge" class="badge hidden">18+</span>
+            <span id="aiBadge" class="badge ai hidden">AI</span>
+          </div>
+          <div class="meta">
+            <p id="title" class="title">—</p>
+            <p class="stats">
+              <span id="authorLine">—</span>
+              <span class="dot">•</span>
+              <span id="date">—</span>
+              <span class="dot">•</span>
+              <span id="pages">—</span>
+            </p>
+            <div id="tags" class="tags"></div>
+          </div>
+          <div class="actions">
+            <a id="openBtn" class="btn primary" href="#" target="_blank" rel="noopener noreferrer">Buka</a>
+            <button id="copyLink" class="btn" type="button">Salin link</button>
+          </div>
+          <div class="link-row">
+            <input id="linkField" class="link-field" type="text" readonly aria-label="Link karya" />
+          </div>
+        </div>
+      </section>
+
+      <p id="status" class="status hidden" role="status"></p>
+
+      <footer class="foot">
+        <p>
+          <strong>18+</strong> — app ini hanya menampilkan pratinjau dan link ke pixiv.net.
+          Tidak ada karya yang disimpan atau dihosting di sini.
+        </p>
+        <p class="muted">Data dari halaman pencarian Pixiv. Butuh koneksi internet.</p>
+      </footer>
+    </main>
+
+    <div id="toast" class="toast hidden" role="status"></div>
+    <script src="/app.js?v=6"></script>
+  </body>
+</html>

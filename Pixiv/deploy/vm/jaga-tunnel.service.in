@@ -1,0 +1,22 @@
+[Unit]
+Description=Penjaga tunnel Randomizer Pixiv
+After=network-online.target pixiv.service
+Wants=network-online.target pixiv.service
+
+[Service]
+Type=simple
+User=__USER__
+WorkingDirectory=__PIXIV_DIR__
+# Node diurus pixiv.service, penjaga hanya mengurus tunnel Pinggy.
+Environment=JAGA_MANAGE_NODE=0
+Environment=JAGA_STATE_DIR=/var/lib/pixiv-jaga
+Environment=JAGA_SITE_URL=https://randomizer-pixiv-r9ut5u-preview.freebuff.site
+Environment=JAGA_KEY_FILE=__PIXIV_DIR__/.tunnel-key
+StateDirectory=pixiv-jaga
+StateDirectoryMode=0750
+ExecStart=__PIXIV_DIR__/scripts/jaga-tunnel.sh
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

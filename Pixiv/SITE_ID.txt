@@ -1,0 +1,3 @@
+siteId: 0541446d-3972-46b0-921f-d96df46760be
+preview subdomain: randomizer-pixiv-r9ut5u-preview
+production subdomain: randomizer-pixiv-r9ut5u

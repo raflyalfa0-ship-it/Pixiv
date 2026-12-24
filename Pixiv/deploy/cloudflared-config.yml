@@ -1,0 +1,15 @@
+# Contoh config Cloudflare Tunnel bernama (URL tetap, tidak seperti trycloudflare).
+# Langkah:
+#   cloudflared tunnel login
+#   cloudflared tunnel create pixiv-api
+#   cloudflared tunnel route dns pixiv-api pixiv-api.domainkamu.com
+#   sudo cp cloudflared-config.yml /etc/cloudflared/config.yml   # sesuaikan path credential
+#   sudo cloudflared service install
+# Ganti UUID dan hostname di bawah dengan milikmu.
+tunnel: <TUNNEL-UUID>
+credentials-file: /root/.cloudflared/<TUNNEL-UUID>.json
+
+ingress:
+  - hostname: pixiv-api.domainkamu.com
+    service: http://127.0.0.1:3000
+  - service: http_status:404

@@ -1,0 +1,17 @@
+{
+  "name": "randomizer-pixiv",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Web app kecil untuk mengacak karya Pixiv sesuai genre, author, urutan, rating dewasa, dan AI.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

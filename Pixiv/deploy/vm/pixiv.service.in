@@ -1,0 +1,18 @@
+[Unit]
+Description=Randomizer Pixiv (server Node)
+After=network.target
+
+[Service]
+Type=simple
+User=__USER__
+WorkingDirectory=__PIXIV_DIR__
+Environment=NODE_ENV=production
+Environment=PORT=3000
+# Opsional: cookie dewasa permanen.
+# EnvironmentFile=-/etc/pixiv-app.env
+ExecStart=__NODE_BIN__ server.js
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
